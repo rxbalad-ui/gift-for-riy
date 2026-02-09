@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For RIYA 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --pink:#ffd6e7;
+      --rose:#ff6fa5;
+      --gold:#f6c177;
+      --bg:#fff1f6;
+      --card:rgba(255,255,255,0.85);
+      --glass: blur(12px);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto;
+      color:#fff;
+      background: radial-gradient(1200px 800px at 20% -10%, #ff7bbf33, transparent 40%),
+                  radial-gradient(900px 600px at 110% 10%, #ffd6e733, transparent 35%),
+                  linear-gradient(180deg,#0f0f14,#0a0a0f);
+      overflow-x:hidden;
+    }
+    .container{max-width:1100px;margin:auto;padding:24px}
+    .glass{
+      background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.08));
+      backdrop-filter: var(--glass);
+      border:1px solid rgba(255,255,255,.25);
+      border-radius:20px;
+      box-shadow:0 20px 40px rgba(0,0,0,.35);
+    }
+    header{
+      min-height:90vh;
+      display:grid;
+      place-items:center;
+      position:relative;
+      text-align:center;
+    }
+    .hero{ padding:48px 28px; }
+    .badge{
+      display:inline-block;
+      padding:8px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.15);
+      border:1px solid rgba(255,255,255,.25);
+      margin-bottom:14px;
+    }
+    h1{
+      font-family:Pacifico, cursive;
+      font-size:clamp(40px,6vw,72px);
+      margin:10px 0 6px;
+      letter-spacing:.5px;
+      background: linear-gradient(90deg,#fff,#ffd6e7,#f6c177);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+    .sub{opacity:.9}
+    .cta{
+      margin-top:18px;
+      display:flex;gap:12px;justify-content:center;flex-wrap:wrap
+    }
+    .btn{
+      padding:12px 18px;border-radius:14px;border:0;
+      background:linear-gradient(135deg,#ff6fa5,#f6c177);
+      color:#140a12;font-weight:700;cursor:pointer
+    }
+    .btn.ghost{
+      background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)
+    }
+
+    .heart{
+      position:absolute;width:10px;height:10px;background:#ff6fa5;transform:rotate(45deg);
+      animation: float 10s linear infinite;opacity:.6
+    }
+    .heart::before,.heart::after{
+      content:"";position:absolute;width:10px;height:10px;background:#ff6fa5;border-radius:50%;
+    }
+    .heart::before{left:-5px}
+    .heart::after{top:-5px}
+    @keyframes float{
+      from{transform:translateY(0) rotate(45deg)}
+      to{transform:translateY(-110vh) rotate(45deg)}
+    }
+
+    section{margin:28px 0}
+    .grid{display:grid;gap:18px}
+    @media(min-width:900px){.grid-2{grid-template-columns:1fr 1fr}}
+
+    .card{padding:22px}
+    .title{
+      font-family:Playfair Display, serif;
+      font-size:28px;margin:0 0 10px
+    }
+    .counter{
+      font-size:42px;font-weight:800;
+      background:linear-gradient(90deg,#ffd6e7,#f6c177);
+      -webkit-background-clip:text;background-clip:text;color:transparent
+    }
+    footer{opacity:.8;text-align:center;padding:30px 0}
+  </style>
+</head>
+<body>
+
+<script>
+  for(let i=0;i<30;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.style.left=Math.random()*100+'vw';
+    h.style.bottom='-10px';
+    h.style.animationDuration=(6+Math.random()*8)+'s';
+    document.body.appendChild(h);
+  }
+</script>
+
+<header>
+  <div class="container">
+    <div class="glass hero">
+      <span class="badge">For RIYA 💖</span>
+      <h1>Forever Yours</h1>
+      <p class="sub">A little corner of the internet made just for you.</p>
+
+      <div class="cta">
+        <a href="letter.html"><button class="btn">Open Love Letter 💌</button></a>
+        <a href="memories.html"><button class="btn ghost">Our Memories 📸</button></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="grid grid-2">
+    <div class="glass card">
+      <h2 class="title">Our Timeline ✨</h2>
+      <ul>
+        <li>💫 The day we met</li>
+        <li>🌙 Our first late-night talk</li>
+        <li>☕ Our favorite coffee date</li>
+        <li>🌹 The day I realized I love you</li>
+      </ul>
+    </div>
+
+    <div class="glass card">
+      <h2 class="title">Our Love Playlist 🎶</h2>
+      <audio id="bgm" controls loop preload="auto">
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+    </div>
+  </section>
+
+  <section class="glass card">
+    <h2 class="title">A Little Surprise 🎁</h2>
+    <p>Click the button for a surprise message.</p>
+    <button class="btn" onclick="alert('I choose you, today and every day. 💖')">Open Surprise</button>
+  </section>
+
+  <section class="glass card">
+    <h2 class="title">Days Since We Met ⏳</h2>
+    <div class="counter" id="days">0</div>
+  </section>
+
+</main>
+
+<footer>
+  Made with 💗 by FUZMACLUB for RIYA
+</footer>
+
+<script>
+  const startDate = new Date("2024-02-14");
+  const now = new Date();
+  const diff = Math.floor((now - startDate) / (1000*60*60*24));
+  document.getElementById('days').innerText = diff + " days";
+</script>
+
+</body>
+</html>
